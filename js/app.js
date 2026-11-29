@@ -920,6 +920,10 @@
     if (e.key === "ArrowDown") {
       const first = els.results.querySelector(".result-btn");
       if (first) { e.preventDefault(); first.focus(); }
+    } else if (e.key === "Escape") {
+      // Esc in the search box: same as the × and the map Home button
+      e.preventDefault();      // stop the browser's own "clear the box" so goHome does the whole reset
+      goHome();
     }
   });
   els.results.addEventListener("keydown", (e) => {
