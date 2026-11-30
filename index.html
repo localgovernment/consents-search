@@ -16,9 +16,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Prompt:wght@500;600&display=swap">
 
   <link rel="icon" href="assets/tdc-logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261129-1">
+  <link rel="stylesheet" href="css/styles.css?v=20261130-1">
   <!-- Settings (loaded first so the page can use them before it's drawn) -->
-  <script src="js/config.js?v=20261129-1"></script>
+  <script src="js/config.js?v=20261130-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#search-input">Skip to search</a>
@@ -142,7 +142,12 @@
     document.querySelectorAll("[data-disclaimer]").forEach(function (el) {
       el.innerHTML = window.CONSENTS_SEARCH_CONFIG.disclaimer;
     });
+    // Desktop (wide screen with a mouse): put the cursor in the search box so typing
+    // starts straight away. Not on phones or tablets (it would pop up the keyboard).
+    if (window.matchMedia("(min-width: 861px) and (hover: hover) and (pointer: fine)").matches) {
+      document.getElementById("search-input").focus({ preventScroll: true });
+    }
   </script>
-  <script src="js/app.js?v=20261129-1"></script>
+  <script src="js/app.js?v=20261130-1"></script>
 </body>
 </html>
