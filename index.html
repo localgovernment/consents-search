@@ -16,9 +16,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Prompt:wght@500;600&display=swap">
 
   <link rel="icon" href="assets/tdc-logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261130-1">
+  <link rel="stylesheet" href="css/styles.css?v=20261130-2">
   <!-- Settings (loaded first so the page can use them before it's drawn) -->
-  <script src="js/config.js?v=20261130-1"></script>
+  <script src="js/config.js?v=20261130-2"></script>
 </head>
 <body>
   <a class="skip-link" href="#search-input">Skip to search</a>
@@ -146,8 +146,17 @@
     // starts straight away. Not on phones or tablets (it would pop up the keyboard).
     if (window.matchMedia("(min-width: 861px) and (hover: hover) and (pointer: fine)").matches) {
       document.getElementById("search-input").focus({ preventScroll: true });
+    } else {
+      // Phones and tablets: tapping into the search box scrolls the search panel to the
+      // top of the screen, so the box and its results stay above the on-screen keyboard
+      document.getElementById("search-input").addEventListener("focus", function () {
+        setTimeout(function () {       // after the keyboard has opened
+          var top = document.querySelector("main.layout").getBoundingClientRect().top + window.scrollY - 16;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }, 300);
+      });
     }
   </script>
-  <script src="js/app.js?v=20261130-1"></script>
+  <script src="js/app.js?v=20261130-2"></script>
 </body>
 </html>
