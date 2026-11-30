@@ -108,6 +108,12 @@
   }
 
   // Search panel (and map, on desktop) at the top of the screen; the header and intro scroll away.
+  // Phones/tablets: the map (top of the details panel) at the top of the screen
+  function scrollToMap() {
+    const top = document.querySelector(".detail-panel").getBoundingClientRect().top + window.scrollY - 16;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
   function scrollToWorkArea() {
     const top = document.querySelector("main.layout").getBoundingClientRect().top + window.scrollY - 16;
     window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
@@ -551,7 +557,10 @@
   // result was found through, if any).
   // scrollToTop: on desktop, bring the search panel and map to the top of the screen
   // (user selections; not when a property opens from a link or the Back button).
-  async function selectProperty(attrs, { updateUrl = true, highlightIds, scrollToTop = true } = {}) {
+  // mobileScroll (phones/tablets, stacked layout): "map" puts the map at the top with the
+  // details below; "search" puts the search box and results list at the top (used when a
+  // map tap found several properties, so the person can pick one).
+  async function selectProperty(attrs, { updateUrl = true, highlightIds, scrollToTop = true, mobileScroll = "map" } = {}) {
     selectedKey = resultKey(attrs);
     // A consent with no linked property is shown on its own, so there's nothing to highlight
     if (!highlightIds) highlightIds = attrs._unlinked ? [] : (attrs._consentMatches || []).map((m) => m.fileId);
@@ -577,7 +586,13 @@
 
     renderPropertySummary(attrs);
     const desktop = window.matchMedia("(min-width: 861px)").matches;
-    if (scrollToTop && desktop) scrollToWorkArea();
+    if (desktop) {
+      if (scrollToTop) scrollToWorkArea();
+    } else if (mobileScroll === "search") {
+      scrollToWorkArea();                    // search box + list at the top
+    } else if (!highlightIds.length) {
+      scrollToMap();                         // map at the top, details below (a highlighted consent is scrolled to below instead)
+    }
     if (detailController) detailController.abort();
     detailController = new AbortController();
     const { signal } = detailController;
@@ -588,8 +603,6 @@
     if (matchRow) {
       updateStickyHeight();   // the new property's header may be taller; measure before scrolling
       matchRow.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else if (!desktop) {
-      els.detailContent.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
@@ -885,7 +898,8 @@
         ? "1 property at the location you clicked."
         : `${rows.length} properties at the location you clicked.`);
       loadConsentCounts(rows, signal);
-      selectProperty(top);     // zooms to it like any other selection
+      // zooms to it like any other selection; on phones, several properties here -> show the list
+      selectProperty(top, { mobileScroll: rows.length > 1 ? "search" : "map" });
     } catch (err) {
       if (!isAbort(err)) console.warn("Map identify failed", err);
     }
