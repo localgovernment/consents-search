@@ -45,6 +45,7 @@
     "CONSENT_APPLN_STAGE_CODE", "CONSENT_DECISION_TYPE_CODE",
     "CONSENT_LODGED_DATE", "CONSENT_ACCEPTED_DATE", "CONSENT_DECISION_DATE",
     "CONSENT_LAPSED_DATE", "CONSENT_COMPLETED_DATE", CFG.consentKeyField,
+    "CONSENT_APPLN_TYPE_DESC", "CONSENT_STATUS_DESC", "CONSENT_APPLN_STAGE_DESC", "CONSENT_DECISION_TYPE_DESC",
     ...(CFG.effectiveDateField ? [CFG.effectiveDateField] : [])
   ];
 
@@ -790,8 +791,14 @@
       const site = r.CONSENT_SITE_NAME ? highlight(tidySiteName(r.CONSENT_SITE_NAME), markTerms) : "";
 
       // Status: <status> <stage>; just "Stage: <stage>" when there's no status; nothing if neither
-      const status = r.CONSENT_STATUS ? (CFG.statuses[r.CONSENT_STATUS] || { label: r.CONSENT_STATUS, tone: "neutral" }) : null;
-      const stage = r.CONSENT_APPLN_STAGE_CODE ? stageInfo(r.CONSENT_APPLN_STAGE_CODE) : null;
+      // Labels: the description from the data, else our label in config.js, else the code.
+      // Pill colours still come from the codes.
+      const status = r.CONSENT_STATUS ? {
+        label: r.CONSENT_STATUS_DESC || (CFG.statuses[r.CONSENT_STATUS] || {}).label || r.CONSENT_STATUS,
+        tone: (CFG.statuses[r.CONSENT_STATUS] || {}).tone || "neutral" } : null;
+      const stage = r.CONSENT_APPLN_STAGE_CODE ? {
+        label: r.CONSENT_APPLN_STAGE_DESC || stageInfo(r.CONSENT_APPLN_STAGE_CODE).label,
+        tone: stageInfo(r.CONSENT_APPLN_STAGE_CODE).tone } : null;
       const statusLine = status
         ? line("Status", `<span class="cc-pills">${pill(status)}${stage ? pill(stage) : ""}</span>`)
         : stage ? line("Stage", `<span class="cc-pills">${pill(stage)}</span>`) : "";
@@ -802,7 +809,7 @@
       const accepted = formatDate(r.CONSENT_ACCEPTED_DATE);
       const decided = formatDate(r.CONSENT_DECISION_DATE);
       const decision = r.CONSENT_DECISION_TYPE_CODE
-        ? ((CFG.decisions[r.CONSENT_DECISION_TYPE_CODE] || {}).label || r.CONSENT_DECISION_TYPE_CODE) : "";
+        ? (r.CONSENT_DECISION_TYPE_DESC || (CFG.decisions[r.CONSENT_DECISION_TYPE_CODE] || {}).label || r.CONSENT_DECISION_TYPE_CODE) : "";
       const completed = formatDate(r.CONSENT_COMPLETED_DATE);
       const lapsed = formatDate(r.CONSENT_LAPSED_DATE);
       if (lodged) dates.push(line("Lodged", lodged));
@@ -823,7 +830,7 @@
           <p class="cc-title">${kindLabel}: ${highlight(r.CONSENT_FILE_ID || r.CONSENT_APPLN_ID, markTerms)}</p>
           ${isMatch ? '<p><span class="match-tag">Search match</span></p>' : ""}
           ${site ? line("Site", site) : ""}
-          ${line("Application", `${escapeHtml(type.label)}${r.CONSENT_APPLN_TYPE ? ` <span class="cc-code">(${escapeHtml(r.CONSENT_APPLN_TYPE)})</span>` : ""}`)}
+          ${line("Application", escapeHtml(r.CONSENT_APPLN_TYPE_DESC || type.label))}
           ${r.CONSENT_DESCRIPTION ? `<p class="cc-desc">${escapeHtml(r.CONSENT_DESCRIPTION)}</p>` : ""}
         </div>
         <div class="cc-side">${statusLine}${dates.join("")}</div>

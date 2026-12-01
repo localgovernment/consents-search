@@ -20,13 +20,13 @@ Each consent is shown as a card, on every screen size, following the council sys
 ```
 Building Consent: BC2026/260888
 Site: 6 Ferry Road, Taupo
-Application: Building Consent (BCCONSENT)     ← code hidden on phones
+Application: Building Consents                ← CONSENT_APPLN_TYPE_DESC
 <description>
 Status: [Current] [In progress]               ← CONSENT_STATUS + CONSENT_APPLN_STAGE_CODE ("Stage:" if no status)
 Lodged / Accepted / Determined (date – decision) / Effective / Completed / Lapsed
 ```
 
-Lines with no value are left out, except Effective, which shows an empty "Effective:" line until the field is in the data (`effectiveDateField` in `js/config.js`). On wider screens each card has the details on the left and the status and dates on the right.
+Type, status, stage and decision use the `_DESC` description fields from the data, falling back to the labels in `js/config.js`, then the raw code. Lines with no value are left out. The effective date comes from `CONSENT_EFFECTIVE_DATE` (`effectiveDateField` in `js/config.js`). On wider screens each card has the details on the left and the status and dates on the right.
 
 You can also click a parcel on the map. A property can be linked directly with `?valuation=0730200400` (add `&consent=BC1995/951416` to highlight a consent), and a search with `?q=tongariro`. A consent that isn't linked to any property opens with `?consent=BC2026/CA260964` alone.
 
@@ -37,7 +37,7 @@ Consents that match a consent number or site name search but aren't linked to an
 | File | Purpose |
 | --- | --- |
 | `index.html` | Page markup. Loads the ArcGIS Maps SDK for JavaScript (4.34) from js.arcgis.com |
-| `js/config.js` | The **beta banner** on/off switch (`showBetaBanner`), the **disclaimer** text (shown under the intro and in the footer; edit it here only), service URLs, join fields, search fields, and labels for consent type, stage and decision codes. Types are grouped by code prefix (BC = building, RC = resource, anything else = other), and the raw type code is always shown |
+| `js/config.js` | The **beta banner** on/off switch (`showBetaBanner`), the **disclaimer** text (shown under the intro and in the footer; edit it here only), service URLs, join fields, search fields, the effective date field, and fallback labels and pill colours for consent type, status, stage and decision codes. Types are grouped into tabs by code prefix (BC = building, RC = resource, anything else = other) |
 | `js/app.js` | Search, results, consents, map and deep-link logic |
 | `css/styles.css` | Styling to match www.taupodc.govt.nz (Prompt and Open Sans fonts, council colours). Responsive: a sidebar on desktop, stacked on narrow screens. Consents are cards everywhere: two columns inside each card on wider screens, one on phones |
 | `FOLLOW-UPS.md` | Open issues and questions to resolve before go-live |

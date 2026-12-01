@@ -7,22 +7,21 @@ Open questions and issues to resolve before this page goes live. Newest first wi
 
 | # | Request | Unblocks |
 | --- | --- | --- |
-| 1 | **Effective date** field in the consents table | The "Effective:" line on consent cards (set `effectiveDateField` in `js/config.js`) |
-| 2 | **Descriptions alongside codes:** application type (required), and ideally stage, status and decision | Replacing the hand-maintained name lists in `js/config.js` |
+| 1 | ~~**Effective date** field in the consents table~~ **Done 2026-12-01** (`CONSENT_EFFECTIVE_DATE`, shown on the cards) | The "Effective:" line on consent cards |
+| 2 | ~~**Descriptions alongside codes**~~ **Done 2026-12-01** (`_DESC` fields for type, status, stage and decision, shown on the cards; the lists in `js/config.js` are now fallbacks only) | Replacing the hand-maintained name lists |
 | 3 | **Unit / sub-addresses** in the Rateable Property address | Telling flats apart; searching "1/122 Lakewood" |
 
-Not raised yet (still open below): linking consents to current valuations (no valuation / superseded / partly linked), tidying consent site names, address format consistency, trimming addresses, legal description length, and the questions for the consents team (decision type on undecided consents, status vs stage, Current + Granted, lapsed date meaning, Q/A records, `DCCONNREQD`/`DCCONREQD`, RC2026/260315, RCRIGHTWAY name).
+Not raised yet (still open below): linking consents to current valuations (no valuation / superseded / partly linked), tidying consent site names, address format consistency, trimming addresses, legal description length, and the questions for the consents team (decision type on undecided consents, status vs stage, Current + Granted, lapsed date meaning, Q/A records, RC2026/260315).
 
 ## Data (for the council / data export)
 
 ### Decision type set on consents that haven't been decided
 *Logged 2026-11-24*
 
-`CONSENT_DECISION_TYPE_CODE` is filled in on consents that are still Lodged or Current and have no decision date. For example, **BC2026/260888** (6 Ferry Road) has status `C` (Current), stage `INPROGRESS` and decision type `COMPLETED`, with no decision or completed date. The council's system doesn't show a decision for it.
+`CONSENT_DECISION_TYPE_CODE` is filled in on some consents that are still Lodged or Current and have no decision date.
 
-- 1,144 Lodged/Current consents have a decision type set (284 of them `COMPLETED`).
-- 32,056 rows have a decision type but no decision date.
-- *Updated 2026-11-25:* the consent cards now show the decision on the **Determined** line, as the council's system does ("Determined: 17 Mar 2026 – Issued"). By decision, the line is shown when **either** the decision date or the decision type has a value. So BC2026/260888 shows **"Determined: Completed"** (no date) while its status is still Current / In progress, which is misleading.
+- *Updated 2026-12-01 (after the data refresh):* 706 Lodged/Current consents have a decision type but no decision date (down from 1,144). The earlier example, BC2026/260888, now has a decision date.
+- The consent cards show the decision on the **Determined** line, as the council's system does ("Determined: 17 Mar 2026 – Issued"). By decision, the line is shown when **either** the decision date or the decision type has a value. So those 706 show e.g. **"Determined: Completed"** (no date) while still Current / In progress, which is misleading.
 
 **To follow up:**
 - **Ask the consents team** what this field means for undecided consents (a default per application type?).
@@ -45,6 +44,11 @@ Some consents can't be linked to a property in the Rateable Property layer. The 
 - **Partly linked consents (export gaps):** some consents have one row linked to a valuation and other rows with an empty valuation. Example: RC2007/070363 has 1 linked row and 3 empty ones. That suggests some of the properties a consent relates to couldn't be matched to a valuation during the export. 707 unlinked consents are on more than one row; the extreme case is **BC2025/EX0475**, with 66 rows.
 
 **To do (data):** link consents to current valuation numbers in the export, including carrying them over from superseded valuations. Once linked, they automatically appear under their properties, with no change needed to the page.
+
+### Status descriptions missing on some rows
+*Logged 2026-12-01*
+
+`CONSENT_STATUS_DESC` is blank on 485 rows that have a status code (as well as all the `Q` and `A` rows). The page falls back to its own label in `js/config.js` for those, so nothing shows blank. There's also a new status code, **`F`** (2 rows), with no description and no fallback label, so it shows as "F".
 
 ### Status Q and A records not found in the council's system
 The 1,066 `Q` rows and 2 `A` rows couldn't be found in the council's system. They're probably test-only records. Check them when the real export is set up. The page shows these codes as-is.
@@ -98,10 +102,9 @@ Several of the data issues above may also partly come from stale or test extract
 
 ## Waiting on information
 
-- **RCRIGHTWAY name:** currently "Right of Way" (assumed). Confirm it with a consent such as RC2026/260050.
-- **Effective date:** to be added to the service. Every consent card shows an empty "Effective:" line until then. When it's added, set `effectiveDateField` in `js/config.js` to the field name, and the card shows the date (or no line when it's blank).
-- **Descriptions alongside the codes:** the export should include descriptive names next to each code. That means the application type description (e.g. `CONSENT_APPLN_TYPE` = `BCCONSENT` plus a description field = "Building Consent"), and ideally the stage, status and decision descriptions too. The page currently keeps its own code → name list in `js/config.js`, which has to be updated by hand whenever CiAnywhere adds or renames a type. With descriptions in the data, the page would show them directly. The phone view shows only the description ("Application: Building Consent"); desktop shows the code and the description.
-- **Decision codes `DCCONNREQD` and `DCCONREQD`:** meaning unknown, so they show as raw codes.
+- **Status code `F`:** what does it mean? (See "Status descriptions missing on some rows".)
+
+*Resolved 2026-12-01 by the new `_DESC` fields and `CONSENT_EFFECTIVE_DATE`:* the RCRIGHTWAY name ("Resource Consent - Right of Way (Section 348)"), the effective date, descriptions alongside the codes, and the `DCCONNREQD` / `DCCONREQD` decision codes ("Development Contribution Not Required" / "Required").
 
 ## App limitations
 

@@ -363,7 +363,7 @@ mark { background: #fff0b3; color: inherit; padding: 0; }
 .consent-card .cc-title { color: var(--navy); font-weight: 700; }
 .consent-card .cc-k { font-weight: 600; color: var(--text-strong); }
 .consent-card .cc-desc { margin: 6px 0; }
-.consent-card .cc-code, .consent-card .cc-dim { color: var(--muted); }
+.consent-card .cc-dim { color: var(--muted); }
 .consent-card .cc-pills .status { margin-right: 4px; vertical-align: 1px; }
 .consent-card.is-match { background: #fff8d6; box-shadow: inset 4px 0 0 var(--orange); }
 @container (min-width: 620px) {
@@ -374,7 +374,6 @@ mark { background: #fff0b3; color: inherit; padding: 0; }
 
 /* Phone */
 @media (max-width: 640px) {
-  .consent-card .cc-code { display: none; }   /* type code: desktop and tablets only */
   .map { height: 260px; }
   .detail { padding: 18px 16px 20px; }
   .property-summary h2 { font-size: 1.625rem; }

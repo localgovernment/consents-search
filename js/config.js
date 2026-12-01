@@ -59,10 +59,9 @@ window.CONSENTS_SEARCH_CONFIG = {
   // Parcel boundaries are drawn at this scale and closer
   parcelMinScale: 20000,
 
-  // Consent application type codes -> friendly label and category.
-  // Anything not listed falls back to prefix: BC* = building, RC* = resource,
-  // anything else = "other" (an Other tab appears only when needed).
-  // The raw code is always shown above the label.
+  // Consent application type codes -> category (which tab) and a fallback label.
+  // The card shows CONSENT_APPLN_TYPE_DESC from the data; these labels are only used
+  // when that's blank. Codes not listed: BC* = building, RC* = resource, else "other".
   consentTypes: {
     // Building – names as shown in the council's consenting system
     BCCOA: { label: "Certificate of Acceptance", category: "building" },
@@ -94,7 +93,8 @@ window.CONSENTS_SEARCH_CONFIG = {
     RCVARNCOND: { label: "Variation to Consent Notice Condition (Section 221)", category: "resource" }
   },
 
-  // CONSENT_APPLN_STAGE_CODE -> label shown as the consent status, with a tone for the badge colour
+  // CONSENT_APPLN_STAGE_CODE -> pill colour, and a fallback label (the card shows
+  // CONSENT_APPLN_STAGE_DESC from the data when it has one)
   stages: {
     ISSUED: { label: "Issued", tone: "good" },
     APPROVED: { label: "Approved", tone: "good" },
@@ -115,11 +115,17 @@ window.CONSENTS_SEARCH_CONFIG = {
     INFREQUEST: { label: "Further information requested", tone: "info" },
     REMINDISSU: { label: "Reminder issued", tone: "info" },
     APPEALED: { label: "Appealed", tone: "warn" },
-    EXPIRED: { label: "Expired", tone: "warn" }
+    EXPIRED: { label: "Expired", tone: "warn" },
+    ACTIVE: { label: "Active", tone: "info" },
+    BCISSUED: { label: "BC Issued", tone: "good" },
+    BCPIMISSUE: { label: "PIM Issued", tone: "good" },
+    CCCISSUED: { label: "CCC Issued", tone: "good" },
+    BCCCCREFSD: { label: "CCC Refused", tone: "bad" }
   },
 
-  // CONSENT_STATUS letter -> label, as shown in the council's system (confirmed
-  // against example consents). Only used when a consent has no stage code.
+  // CONSENT_STATUS letter -> pill colour, and a fallback label used when
+  // CONSENT_STATUS_DESC is blank (labels as shown in the council's system, confirmed
+  // against example consents).
   // Q and A couldn't be matched to live consents, so they show the raw code.
   statuses: {
     L: { label: "Lodged", tone: "info" },
@@ -133,16 +139,13 @@ window.CONSENTS_SEARCH_CONFIG = {
     S: { label: "Suspended", tone: "warn" }
   },
 
-  // Effective date: not in the data yet. Until it is, every consent card shows an
-  // empty "Effective:" line. When the field is added to the consents service, put
-  // its name here (e.g. "CONSENT_EFFECTIVE_DATE") and the card shows the date
-  // instead (and no line when it's blank).
-  effectiveDateField: null,
+  // Effective date field. When set, the card shows "Effective: <date>" (no line when
+  // it's blank). If set to null, every card shows an empty "Effective:" line instead.
+  effectiveDateField: "CONSENT_EFFECTIVE_DATE",
   effectiveDatePlaceholder: "",
 
-  // CONSENT_DECISION_TYPE_CODE -> label and colour, shown as an outlined pill
-  // under the status when it adds something (e.g. "Granted" under "Issued").
-  // Codes not listed show as-is in grey.
+  // CONSENT_DECISION_TYPE_CODE -> fallback label for the Determined line, used when
+  // CONSENT_DECISION_TYPE_DESC is blank. Codes not listed show as-is.
   decisions: {
     GRANTED: { label: "Granted", tone: "good" },
     APPROVED: { label: "Approved", tone: "good" },
