@@ -6,9 +6,6 @@
 > [!NOTE]
 > **Written with Claude.** The code in this repository was written with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant, at the direction of council staff. It has **not** been independently code reviewed.
 
-> [!WARNING]
-> **Work in progress, using test data.** This is an early MVP and is not ready for public use. The consents service it reads from currently holds **test data** (about 95,000 rows, one per consent per linked property, covering about 61,000 consents), which may not be complete or accurate. Do not rely on this page for property or consent decisions.
-
 One page that replaces Taupō District Council's separate building consent and resource consent search pages.
 
 1. Search the **Rateable Property** layer by valuation number, address or legal description, and the **consents** table by consent number (`CONSENT_FILE_ID`), consent site name (`CONSENT_SITE_NAME`) or the consent's own valuation number (`PROP_Valuation_Reference_Number`, so consents on superseded valuation numbers can still be found). The whole search text is matched as one phrase (case-insensitive, `LIKE '%phrase%'`). Extra spaces are ignored, and commas typed in the search are ignored for every field. For the property address, a search without commas also matches an address with one comma (it tries ", " at each word gap). That's set by `commaFields` in `js/config.js`. Properties found only through a consent show that consent in brackets under the address.
