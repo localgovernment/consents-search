@@ -37,7 +37,6 @@ Consents that match a consent number or site name search but aren't linked to an
 | `js/config.js` | The **beta banner** on/off switch (`showBetaBanner`), the **disclaimer** text (shown under the intro and in the footer; edit it here only), service URLs, join fields, search fields, the effective date field, and fallback labels and pill colours for consent type, status, stage and decision codes. Types are grouped into tabs by code prefix (BC = building, RC = resource, anything else = other) |
 | `js/app.js` | Search, results, consents, map and deep-link logic |
 | `css/styles.css` | Styling to match www.taupodc.govt.nz (Prompt and Open Sans fonts, council colours). Responsive: a sidebar on desktop, stacked on narrow screens. Consents are cards everywhere: two columns inside each card on wider screens, one on phones |
-| `FOLLOW-UPS.md` | Open issues and questions to resolve before go-live |
 | `assets/` | Council logo, in a dark version for the header and a white version for the footer |
 
 ## Services

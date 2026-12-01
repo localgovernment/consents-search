@@ -815,7 +815,7 @@
       if (lodged) dates.push(line("Lodged", lodged));
       if (accepted) dates.push(line("Accepted", accepted));
       // Shown if either the date or the decision has a value (a decision with no date
-      // is in the data for some undecided consents - see FOLLOW-UPS.md)
+      // is in the data for some undecided consents; to be reviewed with the consents team)
       if (decided || decision) {
         dates.push(line("Determined", decided && decision ? `${decided} – ${escapeHtml(decision)}`
           : decided || escapeHtml(decision)));
